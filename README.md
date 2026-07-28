@@ -1,37 +1,83 @@
 # Security Log Analyzer
 
-A Python-based security log analysis tool that analyzes authentication logs and identifies potentially suspicious login activity.
+A Python-based cybersecurity tool that analyzes authentication logs to identify failed login attempts and detect potential brute-force activity.
+
+## Overview
+
+Security Log Analyzer demonstrates basic security monitoring and log-analysis concepts commonly used in cybersecurity and Security Operations Center (SOC) environments.
+
+The program reads authentication log entries, identifies successful and failed login attempts, tracks failed attempts by IP address, and generates an alert when an IP address exceeds a defined failure threshold.
 
 ## Features
 
-- Reads authentication log files
-- Counts successful and failed login attempts
-- Extracts IP addresses associated with failed logins
-- Tracks failed login attempts by IP address
-- Detects potential brute-force activity using a configurable threshold
+- Parses authentication log files
+- Counts successful login attempts
+- Counts failed login attempts
+- Tracks failed attempts by IP address
+- Detects repeated authentication failures
+- Generates alerts for potential brute-force activity
+- Uses configurable alert thresholds
+
+## Example Detection
+
+Example authentication activity:
+
+    FAILED user=admin ip=203.0.113.25
+    FAILED user=admin ip=203.0.113.25
+    FAILED user=admin ip=203.0.113.25
+    FAILED user=admin ip=203.0.113.25
+    FAILED user=admin ip=203.0.113.25
+
+Example analyzer output:
+
+    Security Alerts
+    ---------------
+    ALERT: Potential brute-force activity detected from 203.0.113.25
+    Failed attempts: 5
 
 ## Technologies
 
 - Python
 - Git
+- GitHub
 - Visual Studio Code
 
-## Example Output
+## Security Concepts Demonstrated
 
-Security Log Analyzer
+- Log analysis
+- Authentication monitoring
+- Brute-force detection
+- IP address tracking
+- Security alert generation
+- Basic SOC monitoring concepts
 
-Successful logins: 3  
-Failed logins: 6
+## Project Structure
 
-Failed IP Addresses:
+    security-log-analyzer/
+    ├── analyzer.py
+    ├── sample_auth.log
+    ├── README.md
+    └── .gitignore
 
-203.0.113.25: 5 failed attempts  
-198.51.100.42: 1 failed attempt
+## Usage
 
-Security Alerts:
+Run the analyzer with Python:
 
-ALERT: Potential brute-force activity detected from 203.0.113.25
+    python analyzer.py
+
+The program reads the sample authentication log and displays login statistics and security alerts.
+
+## Future Improvements
+
+Potential future enhancements include:
+
+- Command-line log file selection
+- Configurable detection thresholds
+- Timestamp analysis
+- CSV/JSON report generation
+- Additional suspicious login detection rules
+- Integration with SIEM-style workflows
 
 ## Purpose
 
-This project was created to practice Python programming and demonstrate basic cybersecurity log analysis and threat-detection concepts.
+This project was created as a cybersecurity portfolio project to demonstrate practical Python programming, security log analysis, and basic threat-detection techniques.
